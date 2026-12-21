@@ -290,11 +290,12 @@ def convert_model(input_path):
         sys.exit(1)
 
     # Detect file type
-    file_ext = os.path.splitext(input_path)[1].lower()
+    stem, file_ext = os.path.splitext(input_path)
+    file_ext = file_ext.lower()
 
     if file_ext == '.pt':
         # Convert PT to ONNX
-        output_path = input_path.replace('.pt', '.onnx')
+        output_path = stem + '.onnx'
         print("=" * 60)
         print("Mode: PyTorch (.pt) → ONNX (.onnx)")
         print("=" * 60)
@@ -302,7 +303,7 @@ def convert_model(input_path):
 
     elif file_ext == '.onnx':
         # Convert ONNX to PT
-        output_path = input_path.replace('.onnx', '.pt')
+        output_path = stem + '.pt'
         print("=" * 60)
         print("Mode: ONNX (.onnx) → PyTorch (.pt)")
         print("=" * 60)
